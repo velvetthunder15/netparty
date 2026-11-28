@@ -10,6 +10,8 @@ import extWhatsNew from "../../extension/whats-new.json";
 // landing site (copied from the Hark-built page) bundled into the Worker
 import siteIndex from "./site/index.html";
 import sitePrivacy from "./site/privacy.html";
+import siteSupported from "./site/supported-sites.html";
+import siteInstall from "./site/install.html";
 import siteCss from "./site/hark.css";
 import siteHeroCss from "./site/hark-hero.css";
 import siteJs from "./site/hark.js.txt";
@@ -55,26 +57,73 @@ const OG_TAGS = `<meta property="og:image" content="https://netparty.tech/og.jpg
 `;
 const withOg = (html) => (/og:image/.test(html) ? html : html.replace(/<\/head>/i, OG_TAGS + "</head>"));
 
-// SEO layer, applied at load so a recopy of the Hark build keeps it: keyword title and
+// SEO layer, applied at load so a recopy of the page keeps it: crisp SERP title and
 // description, canonical, robots, icons, alt text, and JSON-LD built from the visible FAQ.
-const SEO_TITLE = "NetParty: Free Watch Party for Netflix, Prime Video, YouTube, Disney+, Hulu & HBO Max";
-const SEO_DESC = "Watch Netflix, Prime Video, YouTube, Disney+, Hulu, HBO Max, Paramount+, Crunchyroll, SonyLIV, JioHotstar, STARZ, Tubi, live streams on Twitch, Kick and Rumble, and videos on most other sites together in sync. Free watch party extension with encrypted chat, voice and video chat. No sign-up.";
+const SEO_TITLE = "NetParty: Free Watch Party Extension for Netflix, YouTube & More";
+const SEO_DESC = "Free open-source watch party extension for Netflix, YouTube, Disney+, Prime Video, Hulu, Twitch & more. Sync playback with encrypted chat & voice. No sign-up.";
+const STORE_URLS = {
+  firefox: "https://addons.mozilla.org/en-US/firefox/addon/netparty/",
+  edge: "https://microsoftedge.microsoft.com/addons/detail/netparty/cbbgchcialmecjommdohdfmolliinjki",
+  github: "https://github.com/velvetthunder15/netparty",
+};
+const SITE_LASTMOD = "2026-11-28";
+const INDEXNOW_KEY = "9f4c2e8a7b1d4c6f8a3e5b2d7c9a1f4e";
 const stripTags = (h) => h.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+const ICON_LINKS = `<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+`;
+const ORG_NODE = {
+  "@type": "Organization",
+  "@id": "https://netparty.tech/#org",
+  name: "NetParty",
+  url: "https://netparty.tech/",
+  logo: { "@type": "ImageObject", url: "https://netparty.tech/icon-512.png", width: 512, height: 512 },
+  email: "support@netparty.tech",
+  sameAs: [STORE_URLS.github, STORE_URLS.firefox, STORE_URLS.edge],
+};
+const APP_NODE = {
+  "@type": "SoftwareApplication",
+  "@id": "https://netparty.tech/#app",
+  name: "NetParty",
+  url: "https://netparty.tech/",
+  description: SEO_DESC,
+  softwareVersion: extManifest.version,
+  applicationCategory: "BrowserApplication",
+  operatingSystem: "Windows, macOS, Linux, ChromeOS",
+  browserRequirements: "Google Chrome, Brave, Mozilla Firefox, or Microsoft Edge on desktop",
+  isAccessibleForFree: true,
+  image: ["https://netparty.tech/og.jpg", "https://netparty.tech/og-square.jpg"],
+  screenshot: "https://netparty.tech/og.jpg",
+  publisher: { "@id": "https://netparty.tech/#org" },
+  downloadUrl: "https://netparty.tech/install",
+  installUrl: [STORE_URLS.firefox, STORE_URLS.edge, "https://netparty.tech/install"],
+  sameAs: [STORE_URLS.github, STORE_URLS.firefox, STORE_URLS.edge],
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  featureList: [
+    "Synced play, pause and seek on Netflix, Prime Video, YouTube, Disney+, Hulu, HBO Max, Paramount+, Crunchyroll, SonyLIV, JioHotstar, STARZ and Tubi",
+    "Synced live streams on YouTube Live, Twitch, Kick and Rumble",
+    "Sync HTML5 videos on most other sites via Sync this tab",
+    "Buffer-aware sync that waits when someone loads or drops",
+    "End-to-end encrypted group chat with replies, reactions, mentions, spoilers, pins and GIFs",
+    "Peer-to-peer encrypted voice and video chat with per-person volume and TURN relay",
+    "Host controls: lock party, host-only playback, promote host, remove member",
+    "On-device party recap image and one-tap invite sharing",
+  ],
+  license: "https://opensource.org/licenses/MIT",
+};
+
 function withSeo(html) {
   const faq = [...html.matchAll(/<details[^>]*>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/gi)]
     .map((m) => ({ "@type": "Question", name: stripTags(m[1]), acceptedAnswer: { "@type": "Answer", text: stripTags(m[2]) } }));
   const graph = [
-    { "@type": "WebSite", "@id": "https://netparty.tech/#website", url: "https://netparty.tech/", name: "NetParty", alternateName: ["NetParty Watch Party", "NetParty extension"], inLanguage: "en" },
-    { "@type": "WebPage", "@id": "https://netparty.tech/#webpage", url: "https://netparty.tech/", name: SEO_TITLE, isPartOf: { "@id": "https://netparty.tech/#website" },
+    { "@type": "WebSite", "@id": "https://netparty.tech/#website", url: "https://netparty.tech/", name: "NetParty", alternateName: ["NetParty Watch Party", "NetParty extension"], description: SEO_DESC, inLanguage: "en", publisher: { "@id": "https://netparty.tech/#org" } },
+    { "@type": "WebPage", "@id": "https://netparty.tech/#webpage", url: "https://netparty.tech/", name: SEO_TITLE, description: SEO_DESC, inLanguage: "en", dateModified: SITE_LASTMOD, isPartOf: { "@id": "https://netparty.tech/#website" }, about: { "@id": "https://netparty.tech/#app" },
       primaryImageOfPage: { "@type": "ImageObject", url: "https://netparty.tech/og.jpg", width: 1200, height: 630 } },
-    { "@type": "Organization", "@id": "https://netparty.tech/#org", name: "NetParty", url: "https://netparty.tech/",
-      logo: "https://netparty.tech/icon-512.png", email: "support@netparty.tech", sameAs: ["https://github.com/velvetthunder15/netparty"] },
-    { "@type": "SoftwareApplication", name: "NetParty", url: "https://netparty.tech/", description: SEO_DESC,
-      applicationCategory: "BrowserApplication", operatingSystem: "Windows, macOS, Linux, ChromeOS",
-      image: ["https://netparty.tech/og.jpg", "https://netparty.tech/og-square.jpg"], publisher: { "@id": "https://netparty.tech/#org" },
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      featureList: "Synced play, pause and seek on Netflix, Prime Video, YouTube, Disney+, Hulu, HBO Max, Paramount+, Crunchyroll, SonyLIV, JioHotstar, STARZ and Tubi; synced live streams on YouTube, Twitch, Kick and Rumble; sync videos on most other sites; waits when someone buffers; end-to-end encrypted chat; replies, reactions and mentions; voice and video chat with relay; HD avatars or your own photo; GIFs; host controls",
-      license: "https://opensource.org/licenses/MIT" },
+    ORG_NODE,
+    APP_NODE,
   ];
   if (faq.length) graph.push({ "@type": "FAQPage", mainEntity: faq });
   const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
@@ -83,18 +132,14 @@ function withSeo(html) {
 <meta property="og:site_name" content="NetParty" /><meta property="og:locale" content="en_US" />
 <meta name="twitter:title" content="${SEO_TITLE}" /><meta name="twitter:description" content="${SEO_DESC}" />
 <meta name="application-name" content="NetParty" /><meta name="apple-mobile-web-app-title" content="NetParty" />
-<link rel="icon" href="/favicon.ico" sizes="48x48" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<script type="application/ld+json">${ld}</script>
+${ICON_LINKS}<script type="application/ld+json">${ld}</script>
 `;
   return html
     .replace(/<link rel="icon"[^>]*>\s*/gi, "")
     .replace(/<title>[\s\S]*?<\/title>/i, `<title>${SEO_TITLE}</title>`)
     .replace(/<meta name="description"[^>]*>/i, `<meta name="description" content="${SEO_DESC}" />`)
     .replace(/<meta property="og:title"[^>]*>/i, `<meta property="og:title" content="${SEO_TITLE}" />`)
+    .replace(/<meta property="og:description"[^>]*>/i, `<meta property="og:description" content="${SEO_DESC}" />`)
     .replace('<img src="netflix.svg" width="22" height="22" alt=""', '<img src="netflix.svg" width="22" height="22" alt="Netflix"')
     .replace('<img src="jiohotstar-star.webp" width="64" height="64" alt=""', '<img src="jiohotstar-star.webp" width="64" height="64" alt="JioHotstar"')
     .replace('<img src="youtube.svg" width="22" height="22" alt=""', '<img src="youtube.svg" width="22" height="22" alt="YouTube"')
@@ -114,26 +159,115 @@ function withSeo(html) {
     .replace('<img src="still-neon.webp" width="800" height="447" loading="lazy" decoding="async" alt=""', '<img src="still-neon.webp" width="800" height="447" loading="lazy" decoding="async" alt="Friends chatting beside a synced video in NetParty"')
     .replace(/<\/head>/i, head + "</head>");
 }
-const ICON_LINKS = `<link rel="icon" href="/favicon.ico" sizes="48x48" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+function withSubpageSeo(html, { path, title, desc, crumb, extraGraph = [] }) {
+  const url = "https://netparty.tech" + path;
+  const graph = [
+    { "@type": "WebPage", "@id": url + "#webpage", url, name: title, description: desc, inLanguage: "en", dateModified: SITE_LASTMOD, isPartOf: { "@id": "https://netparty.tech/#website" } },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://netparty.tech/" },
+        { "@type": "ListItem", position: 2, name: crumb, item: url },
+      ],
+    },
+    ...extraGraph,
+  ];
+  const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+  const head = `<link rel="canonical" href="${url}" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:title" content="${title}" />
+<meta property="og:description" content="${desc}" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="${url}" />
+<meta property="og:site_name" content="NetParty" /><meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://netparty.tech/og.jpg" />
+<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="${title}" /><meta name="twitter:description" content="${desc}" />
+<meta name="twitter:image" content="https://netparty.tech/og.jpg" />
+<link rel="manifest" href="/manifest.webmanifest" />
+${ICON_LINKS}<script type="application/ld+json">${ld}</script>
 `;
-const withPrivacySeo = (html) => html.replace(/<link rel="icon"[^>]*>\s*/gi, "").replace(/<\/head>/i,
-  (/rel="canonical"/.test(html) ? "" : `<link rel="canonical" href="https://netparty.tech/privacy" />\n`) + `<meta property="og:site_name" content="NetParty" />\n` + ICON_LINKS + "</head>");
-const ROBOTS = "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /download/\n\nSitemap: https://netparty.tech/sitemap.xml\n";
+  return html
+    .replace(/<link rel="icon"[^>]*>\s*/gi, "")
+    .replace(/<meta name="description"[^>]*>/i, `<meta name="description" content="${desc}" />`)
+    .replace(/<\/head>/i, head + "</head>");
+}
+
+const withPrivacySeo = (html) => withSubpageSeo(html, {
+  path: "/privacy",
+  title: "Privacy Policy · NetParty",
+  desc: "How NetParty protects your watch parties with end-to-end encrypted chat, zero accounts, no ads or tracking, and short-lived server state.",
+  crumb: "Privacy Policy",
+});
+
+const withSupportedSeo = (html) => withSubpageSeo(html, {
+  path: "/supported-sites",
+  title: "Supported Streaming Sites & Live Streams — NetParty",
+  desc: "All 15+ streaming and live stream sites supported by NetParty: Netflix, YouTube, Disney+, Prime Video, Hulu, HBO Max, Crunchyroll, Twitch, Kick & more.",
+  crumb: "Supported sites",
+  extraGraph: [{
+    "@type": "ItemList",
+    name: "Streaming services and live stream sites supported by NetParty",
+    itemListElement: ["Netflix", "YouTube", "Prime Video", "Disney+", "Hulu", "HBO Max", "Paramount+", "Crunchyroll", "JioHotstar", "SonyLIV", "STARZ", "Tubi", "YouTube Live", "Twitch", "Kick", "Rumble"]
+      .map((name, i) => ({ "@type": "ListItem", position: i + 1, name })),
+  }],
+});
+
+const withInstallSeo = (html) => withSubpageSeo(html, {
+  path: "/install",
+  title: "Install NetParty for Chrome, Brave, Firefox & Edge",
+  desc: "Download NetParty free for Chrome & Brave (beta) or install in one click from Firefox Add-ons and Microsoft Edge Add-ons. No account or sign-up required.",
+  crumb: "Install",
+  extraGraph: [
+    APP_NODE,
+    {
+      "@type": "HowTo",
+      name: "How to install NetParty beta on Chrome or Brave",
+      totalTime: "PT1M",
+      step: [
+        { "@type": "HowToStep", position: 1, name: "Download and unzip", text: "Download netparty-extension.zip from netparty.tech and unzip it to a folder." },
+        { "@type": "HowToStep", position: 2, name: "Open Extensions", text: "Open chrome://extensions (or brave://extensions) in your browser." },
+        { "@type": "HowToStep", position: 3, name: "Enable Developer mode", text: "Turn on Developer mode in the top-right corner." },
+        { "@type": "HowToStep", position: 4, name: "Load unpacked", text: "Click Load unpacked and select the unzipped NetParty folder." },
+      ],
+    },
+  ],
+});
+
+const MANIFEST = JSON.stringify({
+  name: "NetParty",
+  short_name: "NetParty",
+  description: SEO_DESC,
+  start_url: "/",
+  display: "browser",
+  background_color: "#0B0A10",
+  theme_color: "#0B0A10",
+  icons: [
+    { src: "/favicon-192.png", sizes: "192x192", type: "image/png" },
+    { src: "/icon-512.png", sizes: "512x512", type: "image/png" },
+  ],
+}, null, 2);
+
+const ROBOTS = "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /download/\nDisallow: /live/\nDisallow: /health\n\nSitemap: https://netparty.tech/sitemap.xml\n";
 const SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://netparty.tech/</loc><lastmod>2026-11-12</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-<url><loc>https://netparty.tech/privacy</loc><lastmod>2026-11-12</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
+<url><loc>https://netparty.tech/</loc><lastmod>${SITE_LASTMOD}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+<url><loc>https://netparty.tech/supported-sites</loc><lastmod>${SITE_LASTMOD}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+<url><loc>https://netparty.tech/install</loc><lastmod>${SITE_LASTMOD}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+<url><loc>https://netparty.tech/privacy</loc><lastmod>${SITE_LASTMOD}</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
 </urlset>
 `;
 const siteIndexOg = withSeo(withOg(siteIndex));
 const MAINTAIN_MS = 15 * 60 * 1000;
 const SITE = {
   "/": [siteIndexOg, HTML],
+  "/supported-sites": [withSupportedSeo(siteSupported), HTML],
+  "/install": [withInstallSeo(siteInstall), HTML],
   "/privacy": [withPrivacySeo(sitePrivacy), HTML],
+  "/manifest.webmanifest": [MANIFEST, "application/manifest+json; charset=utf-8"],
+  ["/" + INDEXNOW_KEY + ".txt"]: [INDEXNOW_KEY + "\n", "text/plain; charset=utf-8"],
   "/robots.txt": [ROBOTS, "text/plain; charset=utf-8"],
   "/sitemap.xml": [SITEMAP, "application/xml; charset=utf-8"],
   "/icon-512.png": [imgIcon512, "image/png"],
@@ -188,7 +322,7 @@ const siteCsp = new Map();
 async function cspFor(html) {
   if (siteCsp.has(html)) return siteCsp.get(html);
   const hashes = new Set();
-  for (const m of html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)) {
+  for (const m of html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi)) {
     for (const text of [m[1], m[1].replace(/\r\n/g, "\n")]) {
       const d = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
       let bin = "";
@@ -357,8 +491,17 @@ export default {
       const [status, headers, body] = versionInfo(extManifest, extWhatsNew, request.method);
       return new Response(body, { status, headers });
     }
-    if (!isWs && (url.pathname === "/index.html" || url.pathname === "/privacy.html" || url.pathname === "/privacy/"))
-      return Response.redirect("https://netparty.tech" + (url.pathname === "/index.html" ? "/" : "/privacy") + url.search, 301);
+    const CANON_REDIRECT = {
+      "/index.html": "/",
+      "/privacy.html": "/privacy",
+      "/privacy/": "/privacy",
+      "/supported-sites.html": "/supported-sites",
+      "/supported-sites/": "/supported-sites",
+      "/install.html": "/install",
+      "/install/": "/install",
+    };
+    if (!isWs && CANON_REDIRECT[url.pathname])
+      return Response.redirect("https://netparty.tech" + CANON_REDIRECT[url.pathname] + url.search, 301);
     if (!isWs && (request.method === "GET" || request.method === "HEAD")) {
       const page = SITE[url.pathname];
       if (page) {

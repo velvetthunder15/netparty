@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Supported Streaming Sites &amp; Live Streams — NetParty</title>
+  <meta name="description" content="All 15+ streaming and live stream sites supported by NetParty: Netflix, YouTube, Disney+, Prime Video, Hulu, HBO Max, Crunchyroll, Twitch, Kick &amp; more." />
+  <meta name="theme-color" content="#0B0A10" />
+  <link rel="preload" href="/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+  @font-face { font-family: "Inter"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(/inter-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Inter Fallback"; src: local("Arial"), local("Helvetica"), local("Liberation Sans"), local("Roboto"); ascent-override: 90.44%; descent-override: 22.52%; line-gap-override: 0%; size-adjust: 107.12%; }
+  :root {
+    --ink: #0b0a10; --s1: #13121a; --s2: #1a1823; --line: #2a2735;
+    --text: #f4f3f8; --mute: #a9a6b8; --v: #7c5cff; --o: #b05cff; --amber: #ffb547;
+    --grad: linear-gradient(135deg, #7c5cff, #b05cff);
+    --btn: linear-gradient(135deg, #6a48f0, #9645ec);
+    --inter: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--ink); color: var(--text); font: 400 16px/1.6 var(--inter); -webkit-font-smoothing: antialiased; }
+  a { color: #c4a8ff; text-underline-offset: 3px; }
+  a:hover { color: #fff; }
+  :focus-visible { outline: 2px solid var(--o); outline-offset: 3px; border-radius: 8px; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 14px clamp(16px, 3vw, 32px) 72px; }
+  .nav { position: sticky; top: 10px; z-index: 40; display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: rgba(19,18,26,.78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  .logo { display: inline-flex; align-items: center; gap: 9px; font: 700 18px/1 var(--inter); letter-spacing: -0.03em; color: var(--text); text-decoration: none; min-height: 44px; }
+  .logo svg { width: 28px; height: 28px; flex: none; }
+  .nav__links { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
+  .nav__links a { color: var(--mute); text-decoration: none; font-size: 14px; font-weight: 500; padding: 0 12px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px; }
+  .nav__links a:hover, .nav__links a[aria-current="page"] { color: var(--text); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; font: 600 14.5px/1 var(--inter); text-decoration: none; border: 1px solid transparent; white-space: nowrap; }
+  .btn--primary { background: var(--btn); color: #fff; box-shadow: 0 8px 24px -8px rgba(124,92,255,.65); }
+  .btn--primary:hover { filter: brightness(1.07); color: #fff; }
+  .btn--ghost { background: var(--s1); color: var(--text); border-color: var(--line); }
+  .btn--ghost:hover { border-color: #443f57; background: var(--s2); color: #fff; }
+  .btn--store { background: #fff; color: #121118; }
+  .btn--store:hover { filter: brightness(.95); color: #121118; }
+  .btn--soon { background: var(--s2); color: var(--mute); border-color: var(--line); cursor: default; }
+  .crumb { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--mute); margin: 34px 0 12px; }
+  .crumb a { color: var(--mute); text-decoration: none; }
+  .crumb a:hover { color: var(--text); }
+  h1 { font: 800 clamp(30px, 4.6vw, 48px)/1.1 var(--inter); letter-spacing: -0.03em; margin: 0 0 14px; text-wrap: balance; }
+  .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: #b05cff; -webkit-text-fill-color: transparent; }
+  .lead { color: var(--mute); font-size: clamp(16px, 1.6vw, 18.5px); max-width: 64ch; margin: 0 0 28px; }
+  h2 { font: 700 clamp(22px, 2.8vw, 30px)/1.2 var(--inter); letter-spacing: -0.02em; margin: 48px 0 14px; }
+  h3 { font: 700 17.5px/1.3 var(--inter); margin: 0 0 6px; color: var(--text); }
+  .sub { color: var(--mute); margin: 0 0 20px; max-width: 68ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .card { background: var(--s1); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .card p { margin: 0; color: var(--mute); font-size: 14.5px; line-height: 1.55; }
+  .plat-head { display: flex; align-items: center; gap: 10px; }
+  .plat-head img { width: 24px; height: 24px; object-fit: contain; flex: none; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(124,92,255,.16); color: #d5c7ff; border: 1px solid rgba(124,92,255,.32); width: fit-content; }
+  .badge--live { background: rgba(255,181,71,.14); color: #ffd48a; border-color: rgba(255,181,71,.35); }
+  .badge--soon { background: var(--s2); color: var(--mute); border-color: var(--line); }
+  .steps { margin: 8px 0 0; padding-left: 20px; color: var(--mute); font-size: 14.5px; display: grid; gap: 6px; }
+  .steps code { background: var(--s2); color: var(--text); padding: 2px 6px; border-radius: 6px; font-size: 13px; }
+  .band { margin-top: 52px; padding: clamp(24px, 4vw, 38px); border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(180deg, #171522, #121119); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+  .band h2 { margin: 0 0 6px; font-size: clamp(21px, 2.4vw, 26px); }
+  .band p { margin: 0; color: var(--mute); max-width: 54ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .foot { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 14px 20px; justify-content: space-between; align-items: center; color: var(--mute); font-size: 13.5px; }
+  .foot__links { display: flex; flex-wrap: wrap; gap: 14px; }
+  .foot__links a { color: var(--mute); text-decoration: none; }
+  .foot__links a:hover { color: var(--text); }
+  @media (max-width: 700px) { .nav__links { display: none; } .nav .btn { margin-left: auto; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="np-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C5CFF"/><stop offset="1" stop-color="#B05CFF"/></linearGradient></defs><path d="M4 6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-7l-5 4v-4.3A4 4 0 0 1 4 14z" fill="url(#np-g)" opacity=".55"/><path d="M10 14a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8a4 4 0 0 1-2 3.5V30l-5-4h-7a4 4 0 0 1-4-4z" fill="url(#np-g)"/><path d="M17 14.5v7l6-3.5z" fill="#fff"/></svg>NetParty</a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="/#how">How it works</a>
+        <a href="/#features">Features</a>
+        <a href="/supported-sites" aria-current="page">Supported sites</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/install">Install</a>
+      </nav>
+      <a class="btn btn--primary" href="/install">Install free</a>
+    </header>
+
+    <main>
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Supported sites</span></nav>
+      <h1>Watch party sites <span class="grad">supported by NetParty</span></h1>
+      <p class="lead">NetParty syncs playback, encrypted group chat, and peer-to-peer voice and video chat across 12 streaming platforms, 4 live stream sites, and almost any other website with an HTML5 video player. Free, open source, and no account required.</p>
+
+      <section aria-labelledby="streaming-heading">
+        <h2 id="streaming-heading">Built-in streaming services (12 platforms)</h2>
+        <p class="sub">Open a title page on any service below and click <strong>Start a NetParty</strong> next to the player or from the NetParty browser icon. Everyone uses their own streaming subscription.</p>
+        <div class="grid">
+          <article class="card">
+            <div class="plat-head"><img src="/netflix.svg" width="24" height="24" alt="Netflix" /><h3>Netflix</h3></div>
+            <p>Full watch party sync on <code>netflix.com</code> including play, pause, seek, buffer waiting, and automatic next-episode moves.</p>
+          </article>
+          <article class="card">
+            <div class="plat-head"><img src="/youtube.svg" width="24" height="24" alt="YouTube" /><h3>YouTube</h3></div>
+            <p>Sync regular YouTube videos and live streams with zero sign-up. Great for essays, music videos, trailers, and premieres.</p>
+          </article>
+          <article class="card">
+            <div class="plat-head"><img src="/primevideo.svg" width="28" height="24" alt="Prime Video" /><h3>Prime Video</h3></div>
+            <p>Works on <code>primevideo.com</code> title pages and regional Amazon Prime Video pages (<code>/gp/video/detail/</code> across 13 Amazon storefronts).</p>
+          </article>
+          <article class="card">
+            <div class="plat-head"><img src="/disneyplus.svg" width="24" height="24" alt="Disney+" /><h3>Disney+</h3></div>
+            <p>Watch movies and series together on <code>disneyplus.com</code> with automatic player detection and synced playback controls.</p>
+          </article>
+          <article class="card">
+            <div class="plat-head"><img src="/hulu.svg" width="24" height="24" alt="Hulu" /><h3>Hulu</h3></div>
+            <p>Built-in support for <code>hulu.com/watch/</code> pages with docked side-panel chat that never blocks player controls.</p>
+          </article>
+          <article class="card">
+            <div class="plat-head"><img src="/hbo.svg" width="24" height="24" alt="HBO Max" /><h3>HBO Max</h3></div>
+            <p>Works on <code>play.hbomax.com</code> (and <code>play.max.com</code> redirects) for synchronized movies and series marathons.</p>
+          </article>
+          <article class="card">
+            <div class="plat-head"><img src="/paramountplus.svg" width="24" height="24" alt="Paramount+" /><h3>Paramount+</h3></div>
+            <p>Sync shows and movies on <code>paramountplus.com</code> with shared drift correction and pause-on-buffer.</p>
+          </article>
+          <article class="card">
+            <div class="plat-head"><img src="/crunchyroll.svg" width="24" height="24" alt="Crunchyroll" /><h3>Crunchyroll</h3></div>
+            <p>Anime watch parties on <code>crunchyroll.com/watch/</code>, including full support for Crunchyroll's embedded video player frame.</p>
+          </article>
+          <article class="card">
+            <div class="plat-head"><img src="/jiohotstar-star.webp" width="24" height="24" alt="JioHotstar" /><h3>JioHotstar</h3></div>
+            <p>Works on <code>hotstar.com</code> and <code>jiohotstar.com</code> for movies, shows, and watch-alongs with friends.</p>
+          </article>
+          <article class="card">
+            <div class="plat-head"><img src="/sonyliv.webp" width="24" height="24" alt="SonyLIV" /><h3>SonyLIV</h3></div>
+            <p>Supports SonyLIV shows, movies, sports replays, and clips directly in the web player.</p>
+          </article>
+          <article class="card">
+            <div class="plat-head"><img src="/starz.svg" width="24" height="24" alt="STARZ" /><h3>STARZ</h3></div>
+            <p>Watch STARZ series and films together on <code>starz.com</code> with synchronized playback and encrypted chat.</p>
+          </article>
+          <article class="card">
+            <div class="plat-head"><img src="/tubi.svg" width="24" height="24" alt="Tubi" /><h3>Tubi</h3></div>
+            <p>Free watch parties for free Tubi movies and TV shows on <code>tubitv.com</code>—no subscription needed on either side.</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="live-heading">
+        <h2 id="live-heading">Live stream watch parties (4 platforms)</h2>
+        <p class="sub">Live streams don't have a fixed shared timeline, so NetParty keeps every viewer the exact same few seconds behind live. Friends ahead pause briefly for anyone lagging behind, and <strong>Go live</strong> jumps the whole party to now.</p>
+        <div class="grid">
+          <article class="card">
+            <span class="badge badge--live">Live sync</span>
+            <div class="plat-head"><img src="/youtube.svg" width="24" height="24" alt="YouTube Live" /><h3>YouTube Live</h3></div>
+            <p>Sync live streams, sports, and events on YouTube—including synced rewind jumps back in the DVR timeline.</p>
+          </article>
+          <article class="card">
+            <span class="badge badge--live">Live sync</span>
+            <div class="plat-head"><img src="/twitch.svg" width="24" height="24" alt="Twitch" /><h3>Twitch</h3></div>
+            <p>Watch <code>twitch.tv</code> channels with your own private encrypted group chat and voice call beside the stream.</p>
+          </article>
+          <article class="card">
+            <span class="badge badge--live">Live sync</span>
+            <div class="plat-head"><img src="/kick.svg" width="24" height="24" alt="Kick" /><h3>Kick</h3></div>
+            <p>Keep your group aligned on <code>kick.com</code> live streams so nobody spoils big moments early.</p>
+          </article>
+          <article class="card">
+            <span class="badge badge--live">Live sync</span>
+            <div class="plat-head"><img src="/rumble.svg" width="24" height="24" alt="Rumble" /><h3>Rumble</h3></div>
+            <p>Works on both live streams and recorded videos on <code>rumble.com</code>.</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="anysite-heading">
+        <h2 id="anysite-heading">Sync videos on almost any other website</h2>
+        <div class="card">
+          <span class="badge">Any HTML5 video site</span>
+          <h3>Use "Sync this tab" on sites not listed above</h3>
+          <p>On any other website that plays video in the browser, open the video, click the NetParty extension icon, and choose <strong>Sync this tab</strong>. NetParty runs on that site only when you click (or on sites you explicitly add to <strong>Always allow on this site</strong>). The page URL is encrypted end-to-end with your party key before it is shared with friends.</p>
+          <ol class="steps">
+            <li>Open the video page you want to watch together.</li>
+            <li>Click the NetParty toolbar icon and press <strong>Sync this tab</strong>.</li>
+            <li>Send the full invite link to your friends; they open the same page and click <strong>Join party on this tab</strong>.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="cta-heading">
+        <div>
+          <h2 id="cta-heading">Ready to start a watch party?</h2>
+          <p>Install NetParty free on Firefox Add-ons, Microsoft Edge Add-ons, or download the Chrome &amp; Brave beta in 30 seconds.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn--primary" href="/install">Install NetParty</a>
+          <a class="btn btn--ghost" href="https://addons.mozilla.org/en-US/firefox/addon/netparty/" target="_blank" rel="noopener">Firefox Add-ons</a>
+          <a class="btn btn--ghost" href="https://microsoftedge.microsoft.com/addons/detail/netparty/cbbgchcialmecjommdohdfmolliinjki" target="_blank" rel="noopener">Edge Add-ons</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>© 2026 NetParty. Not affiliated with any streaming service.</span>
+      <nav class="foot__links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/install">Install</a>
+        <a href="/privacy">Privacy</a>
+        <a href="https://github.com/velvetthunder15/netparty" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:support@netparty.tech">Contact</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

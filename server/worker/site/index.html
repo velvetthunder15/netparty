@@ -12,6 +12,8 @@
     <meta name="theme-color" content="#0B0A10" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237C5CFF'/%3E%3Cstop offset='1' stop-color='%23B05CFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M4 6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-7l-5 4v-4.3A4 4 0 0 1 4 14z' fill='url(%23g)' opacity='.55'/%3E%3Cpath d='M10 14a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8a4 4 0 0 1-2 3.5V30l-5-4h-7a4 4 0 0 1-4-4z' fill='url(%23g)'/%3E%3Cpath d='M17 14.5v7l6-3.5z' fill='%23fff'/%3E%3C/svg%3E" />
     <link rel="preload" href="/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/still-space.webp" as="image" fetchpriority="high" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <style>
       /* self-hosted fonts (SIL Open Font License 1.1, see /fonts-license.txt) */
       @font-face { font-family: "Inter"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(/inter-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -19,10 +21,21 @@
       @font-face { font-family: "Inter Fallback"; src: local("Arial"), local("Helvetica"), local("Liberation Sans"), local("Roboto"); ascent-override: 90.44%; descent-override: 22.52%; line-gap-override: 0%; size-adjust: 107.12%; }
       @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 500; font-display: swap; src: url(/jbmono-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
     </style>
-    <link rel="stylesheet" href="hark.css" />
     <script>document.documentElement.classList.add("x-js");</script>
     <style>
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body { margin: 0; -webkit-font-smoothing: antialiased; }
+      img { max-width: 100%; display: block; }
+      figure { margin-inline: 0; }
+      a { color: inherit; }
+      p { margin: 0; text-wrap: pretty; }
+      h1, h2, h3 { margin: 0; text-wrap: balance; }
+      .page { max-width: var(--page-max); margin: 0 auto; padding-inline: var(--gutter); padding-block: 12px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      .x-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
       :root {
+        --page-max: 1120px; --gutter: clamp(16px, 3vw, 32px);
         --x-ink: #0b0a10; --x-s1: #13121a; --x-s2: #1a1823; --x-line: #2a2735;
         --x-text: #f4f3f8; --x-mute: #a9a6b8; --x-v: #7c5cff; --x-o: #b05cff; --x-amber: #ffb547;
         --x-grad: linear-gradient(135deg, #7c5cff, #b05cff);
@@ -156,7 +169,7 @@
         25%, 75% { opacity: .78; scale: .9; filter: blur(.3px) drop-shadow(0 0 5px rgba(255,59,59,.28)); }
         50% { opacity: .42; scale: .72; filter: blur(1.4px) drop-shadow(0 0 0 rgba(255,59,59,0)); }
       }
-      .x-h1 { font: 700 clamp(24px, 3.4vw, 40px)/1.15 var(--x-inter); letter-spacing: -0.025em; margin: 14px auto 0; max-width: 24ch; text-wrap: balance; }
+      .x-h1 { font: 700 clamp(24px, 3.4vw, 40px)/1.15 var(--x-inter); letter-spacing: -0.025em; margin: 14px auto 0; max-width: 30ch; text-wrap: balance; }
       .x-gh { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; color: var(--x-text); background: #13121a; border: 1px solid var(--x-line); text-decoration: none; transition: border-color .2s, background .2s, scale .16s ease; }
       @media (hover: hover) { .x-gh:hover { border-color: #443f57; background: #1a1823; } }
       .x-gh svg { width: 20px; height: 20px; }
@@ -164,6 +177,12 @@
       .x-lead { color: var(--x-mute); font-size: clamp(16px, 1.6vw, 19px); max-width: 58ch; margin: 22px auto 0; }
       .x-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
       .x-fine { color: var(--x-mute); font-size: 13px; margin-top: 16px; }
+      .x-browsers { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; margin: 14px auto 0; font-size: 13px; color: var(--x-mute); }
+      .x-browsers a { color: #d5c7ff; text-decoration: none; border-bottom: 1px solid rgba(196,168,255,.32); padding-bottom: 1px; transition: color .2s, border-color .2s; }
+      @media (hover: hover) { .x-browsers a:hover { color: #fff; border-color: rgba(255,255,255,.7); } }
+      .x-inst__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--x-line); font-size: 13px; color: var(--x-mute); }
+      .x-inst__links a { color: #d5c7ff; text-decoration: none; border-bottom: 1px solid rgba(196,168,255,.3); }
+      @media (hover: hover) { .x-inst__links a:hover { color: #fff; border-color: rgba(255,255,255,.7); } }
       .x-caption { color: var(--x-mute); font-size: 12px; margin-top: 14px; opacity: .8; }
 
       /* mock */
@@ -657,7 +676,9 @@
         <nav class="x-nav__links" aria-label="Main">
           <a href="#how">How it works</a>
           <a href="#features">Features</a>
+          <a href="/supported-sites">Sites</a>
           <a href="#faq">FAQ</a>
+          <a href="/install">Install</a>
         </nav>
         <a class="x-gh" href="https://buymeacoffee.com/chiragrasal" target="_blank" rel="noopener" aria-label="Buy me a coffee" title="Buy me a coffee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" /><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17" /><path d="M8 2.5c-.6.8-.6 1.7 0 2.5M12 2.5c-.6.8-.6 1.7 0 2.5" /><path d="M5 21h11" /></svg></a>
         <a class="x-gh" href="https://github.com/velvetthunder15/netparty" target="_blank" rel="noopener" aria-label="NetParty on GitHub"><svg aria-hidden="true"><use href="#gh-mark" /></svg></a>
@@ -698,13 +719,13 @@
                     <span class="x-ic" style="--k:.74"><span class="x-ic__face x-ic__face--dark"><svg viewBox="0 0 32 32"><use href="#np-mark" /></svg></span></span>
                   </div>
                 </div>
-                <h1 class="x-word x-rv" id="hero-title">NetPa<span class="x-word-r">r</span>ty</h1>
+                <div class="x-word" role="presentation">NetPa<span class="x-word-r">r</span>ty</div>
               </div>
             </div>
           </div>
-          <p class="x-h1 x-rv">Watch together, <span class="x-grad-text">in sync.</span></p>
-          <p class="x-lead x-rv">Start a party on your favourite streaming service or almost any site that plays video, send one link, and everyone's play, pause and seek stay locked together, with chat and voice right beside the video.</p>
-          <ul class="x-works x-rv" aria-label="Works on">
+          <h1 class="x-h1" id="hero-title"><span class="x-sr">NetParty: </span>Free watch party extension. <span class="x-grad-text">Watch together, in sync.</span></h1>
+          <p class="x-lead">Open-source browser extension for Netflix, YouTube, Disney+, Prime Video, Hulu, HBO Max, Twitch and almost any video site. Share one link so everyone stays locked in sync, with encrypted chat, voice and video right beside the player.</p>
+          <ul class="x-works" aria-label="Works on">
             <li class="x-works__lab" aria-hidden="true">Works on</li>
             <li class="x-chip x-plat"><span class="x-plat__ic"><img src="netflix.svg" width="22" height="22" alt="" /></span>Netflix</li>
             <li class="x-chip x-plat"><span class="x-plat__ic"><img src="jiohotstar-star.webp" width="64" height="64" alt="" /></span>JioHotstar</li>
@@ -718,22 +739,30 @@
             <li class="x-chip x-plat"><span class="x-plat__ic"><img src="paramountplus.svg" width="22" height="22" alt="" /></span>Paramount+</li>
             <li class="x-chip x-plat"><span class="x-plat__ic"><img src="starz.svg" width="22" height="22" alt="" /></span>STARZ</li>
             <li class="x-chip x-plat"><span class="x-plat__ic"><img src="tubi.svg" width="22" height="22" alt="" /></span>Tubi</li>
-            <li class="x-chip x-chip--dash"><a class="x-chip__lnk" href="#faq-other-sites">+ Other video sites</a></li>
+            <li class="x-chip x-chip--dash"><a class="x-chip__lnk" href="/supported-sites">+ Any video site &amp; full list</a></li>
           </ul>
-          <ul class="x-works x-works--live x-rv" aria-label="Live streams">
+          <ul class="x-works x-works--live" aria-label="Live streams">
             <li class="x-works__lab" aria-hidden="true"><span class="x-livedot" aria-hidden="true"></span>Live streams</li>
             <li class="x-chip x-plat"><span class="x-plat__ic"><img src="youtube.svg" width="22" height="22" alt="" /></span>YouTube Live</li>
             <li class="x-chip x-plat"><span class="x-plat__ic"><img src="twitch.svg" width="22" height="22" alt="" /></span>Twitch</li>
             <li class="x-chip x-plat"><span class="x-plat__ic"><img src="kick.svg" width="22" height="22" alt="" /></span>Kick</li>
             <li class="x-chip x-plat"><span class="x-plat__ic"><img src="rumble.svg" width="22" height="22" alt="" /></span>Rumble</li>
           </ul>
-          <div class="x-cta x-rv">
+          <div class="x-cta">
             <a class="x-btn x-btn--primary" href="#install" data-install>Add to browser, free</a>
             <a class="x-btn x-btn--ghost" href="#how">See how it works</a>
           </div>
-          <p class="x-fine x-rv">No account. No sign-up. Everyone uses their own streaming subscription.</p>
+          <p class="x-fine">Free &amp; open source · No account or sign-up · Everyone uses their own streaming subscription.</p>
+          <p class="x-browsers" aria-label="Direct browser install links">
+            <span>Direct install:</span>
+            <a href="https://addons.mozilla.org/en-US/firefox/addon/netparty/" target="_blank" rel="noopener">Firefox Add-ons</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://microsoftedge.microsoft.com/addons/detail/netparty/cbbgchcialmecjommdohdfmolliinjki" target="_blank" rel="noopener">Microsoft Edge Add-ons</a>
+            <span aria-hidden="true">·</span>
+            <a href="/install#chrome">Chrome &amp; Brave (beta)</a>
+          </p>
 
-          <figure class="x-mock x-rv" aria-label="Animated illustration of a NetParty watch party">
+          <figure class="x-mock" aria-label="Animated illustration of a NetParty watch party">
             <div class="x-win">
               <div class="x-win__bar">
                 <span class="x-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -742,7 +771,7 @@
               </div>
               <div class="x-split">
                 <div class="x-player" id="x-player">
-                  <img src="still-space.webp" width="1100" height="614" fetchpriority="high" decoding="async" alt="Film still: a cinematic scene playing in the video player" />
+                  <img src="still-space.webp" width="1100" height="614" fetchpriority="high" decoding="async" alt="NetParty watch party interface showing a synced video player beside encrypted group chat and voice controls" />
                   <span class="x-paused-tag"><span class="x-live" aria-hidden="true"></span>Paused for everyone</span>
                   <span class="x-react x-react--1" aria-hidden="true">😂</span>
                   <span class="x-react x-react--2" aria-hidden="true">🥰</span>
@@ -943,10 +972,10 @@
             <article class="x-card x-feat x-rv">
               <div class="x-vig" aria-hidden="true">
                 <span class="x-stack x-hd">
-                  <span class="x-av x-av--e"><img src="av-fox.webp" width="128" height="128" alt="" /></span>
-                  <span class="x-av x-av--j"><img src="av-panda.webp" width="128" height="128" alt="" /></span>
-                  <span class="x-av x-av--r"><img src="av-robot.webp" width="128" height="128" alt="" /></span>
-                  <span class="x-av x-av--o"><img src="av-unicorn.webp" width="128" height="128" alt="" /></span>
+                  <span class="x-av x-av--e"><img src="av-fox.webp" width="128" height="128" loading="lazy" decoding="async" alt="" /></span>
+                  <span class="x-av x-av--j"><img src="av-panda.webp" width="128" height="128" loading="lazy" decoding="async" alt="" /></span>
+                  <span class="x-av x-av--r"><img src="av-robot.webp" width="128" height="128" loading="lazy" decoding="async" alt="" /></span>
+                  <span class="x-av x-av--o"><img src="av-unicorn.webp" width="128" height="128" loading="lazy" decoding="async" alt="" /></span>
                   <span class="x-av x-av--more x-av--photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg></span>
                 </span>
               </div>
@@ -1025,7 +1054,7 @@
             <h2 class="x-h2" id="faq-title">Watch party FAQ</h2>
           </div>
           <div class="x-faq">
-            <details class="x-rv" open><summary>Is NetParty free?</summary><p>Yes. NetParty is free with no account or sign-up. Everyone just needs their own subscription to the service you're watching.</p></details>
+            <details class="x-rv" open><summary>Is NetParty free?</summary><p>Yes. NetParty is free and open source (MIT license) with no account, no sign-up, and no ads or tracking. Everyone just needs their own subscription to paid streaming services.</p></details>
             <details class="x-rv"><summary>Does it stream the video to my friends?</summary><p>No. Each person plays the title from their own streaming account. NetParty only syncs play, pause, seek and the episode, plus your chat.</p></details>
             <details class="x-rv"><summary>Which sites and browsers work?</summary><p>Netflix, Prime Video, YouTube, Disney+, Hulu, HBO Max, Paramount+, Crunchyroll, SonyLIV, JioHotstar, STARZ and Tubi, live streams on YouTube, Twitch, Kick and Rumble, plus videos on other sites you choose, on a computer. It works in Google Chrome, Brave and other Chromium browsers, or in Firefox and Microsoft Edge from their official add-on stores. Opera is coming soon. Phones and TVs aren't supported.</p></details>
             <details class="x-rv"><summary>How do live streams stay in sync?</summary><p>A live stream has no shared timeline, so NetParty keeps everyone the same distance behind live: friends who are ahead wait a moment for the one furthest behind, and on YouTube, where you can rewind a stream, a jump back moves everyone. Play and pause work as usual, and Go live takes the whole party to now. It works on YouTube, Twitch, Kick and Rumble.</p></details>
@@ -1039,6 +1068,8 @@
             <details class="x-rv"><summary>Can the host remove someone or lock the party?</summary><p>Yes. Click a friend's picture in the chat panel to make them the host or remove them from the party. A removed tab can't rejoin. Lock the party in the chat panel's settings or the popup so no one new can join; people already in can still reload. When the host leaves, they can hand the party to a friend so it keeps going, or end it for everyone.</p></details>
             <details class="x-rv"><summary>What's in the party recap?</summary><p>A picture of your party: what you watched, how long you watched together, who was there, and numbers like messages, reactions and the biggest moment. NetParty makes it on your device and never uploads it. It's only shared if you download or copy it and post it yourself.</p></details>
             <details class="x-rv"><summary>Is it safe to share the invite on WhatsApp, Discord or Instagram?</summary><p>The share buttons copy the link and open the app for you to paste it into a chat. NetParty never puts the link into the app's address, so the key in it isn't sent to those apps' servers. The QR code is also made on your device. Anyone who gets the full link can join, so send it only to friends.</p></details>
+            <details class="x-rv"><summary>Is NetParty open source?</summary><p>Yes. Both the browser extension and the sync server are open source under the MIT license on GitHub (github.com/velvetthunder15/netparty), with no ads, analytics, or user accounts.</p></details>
+            <details class="x-rv"><summary>How do I install NetParty on Chrome or Brave?</summary><p>While the Chrome Web Store listing is on the way, you can download the free NetParty beta zip for Chrome, Brave, and other Chromium desktop browsers and load it unpacked in 30 seconds. On Firefox and Microsoft Edge, you can install in one click from their official add-on stores.</p></details>
           </div>
         </section>
 
@@ -1085,6 +1116,18 @@
                 <p class="x-note">NetParty for Opera is on the way. Until then, you can join from Chrome, Firefox or Edge on the same computer.</p>
               </div>
 
+              <div class="x-inst__links" aria-label="All browser install options">
+                <a href="https://addons.mozilla.org/en-US/firefox/addon/netparty/" target="_blank" rel="noopener">Firefox Add-ons</a>
+                <span aria-hidden="true">·</span>
+                <a href="https://microsoftedge.microsoft.com/addons/detail/netparty/cbbgchcialmecjommdohdfmolliinjki" target="_blank" rel="noopener">Microsoft Edge Add-ons</a>
+                <span aria-hidden="true">·</span>
+                <a href="/download/netparty-extension.zip" download>Chrome &amp; Brave beta (.zip)</a>
+                <span aria-hidden="true">·</span>
+                <a href="/install">Full install guide</a>
+                <span aria-hidden="true">·</span>
+                <span>Opera coming soon</span>
+              </div>
+
               <div class="x-inst__more">
                 <p>Already have NetParty?</p>
                 <button class="x-btn x-btn--ghost" type="button" id="x-join-toggle" aria-expanded="false" aria-controls="x-join">Join a party</button>
@@ -1109,8 +1152,12 @@
           <nav class="x-foot__links" aria-label="Footer">
             <a href="#how">How it works</a>
             <a href="#features">Features</a>
+            <a href="/supported-sites">Supported sites</a>
+            <a href="/install">Install</a>
             <a href="#faq">FAQ</a>
             <a href="/privacy">Privacy</a>
+            <a href="https://addons.mozilla.org/en-US/firefox/addon/netparty/" target="_blank" rel="noopener">Firefox Add-ons</a>
+            <a href="https://microsoftedge.microsoft.com/addons/detail/netparty/cbbgchcialmecjommdohdfmolliinjki" target="_blank" rel="noopener">Edge Add-ons</a>
             <a href="mailto:support@netparty.tech">Contact</a>
             <a class="x-gh" href="https://github.com/velvetthunder15/netparty" target="_blank" rel="noopener" aria-label="NetParty on GitHub"><svg aria-hidden="true"><use href="#gh-mark" /></svg></a>
           </nav>
@@ -1118,7 +1165,6 @@
         <p class="x-foot__legal">© 2026 NetParty. Not affiliated with Netflix, Amazon, YouTube, Disney, Hulu, HBO Max, Paramount, Crunchyroll, SonyLIV, JioHotstar, STARZ, Tubi, Twitch, Kick or Rumble. Netflix, Prime Video, YouTube, Disney+, Hulu, HBO Max, Paramount+, Crunchyroll, SonyLIV, JioHotstar, STARZ, Tubi, Twitch, Kick and Rumble are trademarks of their respective owners. Avatars from Microsoft Fluent Emoji (MIT License).</p>
       </footer>
     </div>
-    <script src="hark.js"></script>
     <script>
       (function () {
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
