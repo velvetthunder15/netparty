@@ -177,12 +177,15 @@
       .x-lead { color: var(--x-mute); font-size: clamp(16px, 1.6vw, 19px); max-width: 58ch; margin: 22px auto 0; }
       .x-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
       .x-fine { color: var(--x-mute); font-size: 13px; margin-top: 16px; }
-      .x-browsers { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; margin: 14px auto 0; font-size: 13px; color: var(--x-mute); }
-      .x-browsers a { color: #d5c7ff; text-decoration: none; border-bottom: 1px solid rgba(196,168,255,.32); padding-bottom: 1px; transition: color .2s, border-color .2s; }
+      .x-browsers { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; margin: 14px auto 0; font-size: 13px; color: var(--x-mute); }
+      .x-browsers a { display: inline-flex; align-items: center; gap: 6px; color: #d5c7ff; text-decoration: none; border-bottom: 1px solid rgba(196,168,255,.32); padding-bottom: 1px; transition: color .2s, border-color .2s; }
       @media (hover: hover) { .x-browsers a:hover { color: #fff; border-color: rgba(255,255,255,.7); } }
-      .x-inst__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--x-line); font-size: 13px; color: var(--x-mute); }
+      .x-inst__links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--x-line); font-size: 13px; color: var(--x-mute); }
+      .x-inst__links a, .x-inst__links .x-inst__soon { display: inline-flex; align-items: center; gap: 6px; }
       .x-inst__links a { color: #d5c7ff; text-decoration: none; border-bottom: 1px solid rgba(196,168,255,.3); }
       @media (hover: hover) { .x-inst__links a:hover { color: #fff; border-color: rgba(255,255,255,.7); } }
+      .x-br-mini { width: 14px; height: 14px; flex: none; }
+      .x-br-mini--dim { filter: grayscale(1) opacity(.55); }
       .x-caption { color: var(--x-mute); font-size: 12px; margin-top: 14px; opacity: .8; }
 
       /* mock */
@@ -755,11 +758,11 @@
           <p class="x-fine">Free &amp; open source · No account or sign-up · Everyone uses their own streaming subscription.</p>
           <p class="x-browsers" aria-label="Direct browser install links">
             <span>Direct install:</span>
-            <a href="https://addons.mozilla.org/en-US/firefox/addon/netparty/" target="_blank" rel="noopener">Firefox Add-ons</a>
+            <a href="https://addons.mozilla.org/en-US/firefox/addon/netparty/" target="_blank" rel="noopener"><svg class="x-br-mini" aria-hidden="true"><use href="#br-firefox" /></svg>Firefox Add-ons</a>
             <span aria-hidden="true">·</span>
-            <a href="https://microsoftedge.microsoft.com/addons/detail/netparty/cbbgchcialmecjommdohdfmolliinjki" target="_blank" rel="noopener">Microsoft Edge Add-ons</a>
+            <a href="https://microsoftedge.microsoft.com/addons/detail/netparty/cbbgchcialmecjommdohdfmolliinjki" target="_blank" rel="noopener"><svg class="x-br-mini" aria-hidden="true"><use href="#br-edge" /></svg>Microsoft Edge Add-ons</a>
             <span aria-hidden="true">·</span>
-            <a href="/install#chrome">Chrome &amp; Brave (beta)</a>
+            <a href="/install#chrome"><svg class="x-br-mini" aria-hidden="true"><use href="#br-chrome" /></svg>Chrome &amp; Brave (beta)</a>
           </p>
 
           <figure class="x-mock" aria-label="Animated illustration of a NetParty watch party">
@@ -1117,15 +1120,15 @@
               </div>
 
               <div class="x-inst__links" aria-label="All browser install options">
-                <a href="https://addons.mozilla.org/en-US/firefox/addon/netparty/" target="_blank" rel="noopener">Firefox Add-ons</a>
+                <a href="https://addons.mozilla.org/en-US/firefox/addon/netparty/" target="_blank" rel="noopener"><svg class="x-br-mini" aria-hidden="true"><use href="#br-firefox" /></svg>Firefox Add-ons</a>
                 <span aria-hidden="true">·</span>
-                <a href="https://microsoftedge.microsoft.com/addons/detail/netparty/cbbgchcialmecjommdohdfmolliinjki" target="_blank" rel="noopener">Microsoft Edge Add-ons</a>
+                <a href="https://microsoftedge.microsoft.com/addons/detail/netparty/cbbgchcialmecjommdohdfmolliinjki" target="_blank" rel="noopener"><svg class="x-br-mini" aria-hidden="true"><use href="#br-edge" /></svg>Microsoft Edge Add-ons</a>
                 <span aria-hidden="true">·</span>
-                <a href="/download/netparty-extension.zip" download>Chrome &amp; Brave beta (.zip)</a>
+                <a href="/download/netparty-extension.zip" download><svg class="x-br-mini" aria-hidden="true"><use href="#br-chrome" /></svg>Chrome &amp; Brave beta (.zip)</a>
                 <span aria-hidden="true">·</span>
                 <a href="/install">Full install guide</a>
                 <span aria-hidden="true">·</span>
-                <span>Opera coming soon</span>
+                <span class="x-inst__soon"><svg class="x-br-mini x-br-mini--dim" aria-hidden="true"><use href="#br-opera" /></svg>Opera coming soon</span>
               </div>
 
               <div class="x-inst__more">
