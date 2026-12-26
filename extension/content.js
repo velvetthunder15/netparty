@@ -2052,7 +2052,7 @@ button:focus-visible{outline:2px solid #a48bff;outline-offset:2px}
     }
     const rawEdge = (v) => {
       let e = -Infinity;
-      for (const r of [v.seekable, v.buffered]) if (r?.length) e = Math.max(e, r.end(r.length - 1));
+      for (const r of [v.seekable, v.buffered]) if (r?.length) { const x = r.end(r.length - 1); if (x < 1e8) e = Math.max(e, x); } // Twitch sets its MSE duration to 2^30 s
       return Number.isFinite(e) ? e : null;
     };
     const bufStart = (v) => (v.buffered?.length ? v.buffered.start(0) : v.currentTime);

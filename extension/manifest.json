@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "NetParty",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "description": "Watch Netflix, Prime Video, YouTube, Disney+, Hulu, HBO Max, Twitch, Kick and more in sync, with encrypted chat and voice.",
   "minimum_chrome_version": "116",
   "action": {
