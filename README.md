@@ -1,5 +1,7 @@
 # NetParty: watch Netflix, Prime Video, YouTube, JioHotstar, Disney+, Hulu, HBO Max, Twitch, Kick and other video sites together
 
+[![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
+
 NetParty is a free, open-source browser extension and a small sync server for watch parties. Start a party on a video,
 send one link, and everyone's play, pause and seek stay in sync, with end-to-end encrypted chat, voice and video chat
 beside the video. Everyone needs the extension and, for the streaming services, their own account on the service.
